@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/result.gd" id="1_3dhtb"]
+
+[node name="ResultScreen" type="CanvasLayer" unique_id=104315826]
+process_mode = 3
+layer = 25
+script = ExtResource("1_3dhtb")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1119519308]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.035, 0.05, 0.82)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=445803939]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -240.0
+offset_right = 320.0
+offset_bottom = 240.0
+theme_type_variation = &"GlassPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=2001099150]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBox" unique_id=859411171]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "أكملت المستوى"
+horizontal_alignment = 1
+
+[node name="Reason" type="Label" parent="Panel/VBox" unique_id=2032681218]
+layout_mode = 2
+theme_type_variation = &"DangerLabel"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Panel/VBox" unique_id=758751112]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "الوقت: 0:00"
+horizontal_alignment = 1
+
+[node name="MedalLabel" type="Label" parent="Panel/VBox" unique_id=56039128]
+layout_mode = 2
+theme_type_variation = &"AmberLabel"
+text = "الميدالية: —"
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="Panel/VBox" unique_id=211359720]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "أفضل زمن: —"
+horizontal_alignment = 1
+
+[node name="ParHint" type="Label" parent="Panel/VBox" unique_id=258856519]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "الذهبي: زمن Par أو أقل  •  الفضي: +15 ث  •  البرونزي: +30 ث"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/VBox" unique_id=995521670]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Retry" type="Button" parent="Panel/VBox/Buttons" unique_id=687090228]
+custom_minimum_size = Vector2(170, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "إعادة"
+
+[node name="Next" type="Button" parent="Panel/VBox/Buttons" unique_id=1943317006]
+custom_minimum_size = Vector2(170, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PrimaryButton"
+text = "المستوى التالي"
+
+[node name="Menu" type="Button" parent="Panel/VBox/Buttons" unique_id=1063873222]
+custom_minimum_size = Vector2(170, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "القائمة"

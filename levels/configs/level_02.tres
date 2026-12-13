@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LevelConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/medal_table.gd" id="1_uk4dn"]
+[ext_resource type="Script" path="res://scripts/data/level_config.gd" id="2_twk50"]
+
+[sub_resource type="Resource" id="Resource_m0c8v"]
+script = ExtResource("1_uk4dn")
+silver_color = Color(0.82, 0.87, 0.92, 1)
+none_color = Color(0.56, 0.66, 0.74, 1)
+
+[resource]
+script = ExtResource("2_twk50")
+index = 2
+display_name_ar = "حقول العواصف"
+tagline_ar = "تأرجح طويل فوق الفراغ، وأشباح تحاصر الهواء."
+scene_path = "res://levels/level_02.tscn"
+time_limit = 130.0
+par_time = 70.0
+kill_height = -30.0
+medal_table = SubResource("Resource_m0c8v")

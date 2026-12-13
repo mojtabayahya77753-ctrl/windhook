@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MedalTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/medal_table.gd" id="1_nm1ea"]
+
+[resource]
+script = ExtResource("1_nm1ea")
+silver_color = Color(0.82, 0.87, 0.92, 1)
+none_color = Color(0.56, 0.66, 0.74, 1)

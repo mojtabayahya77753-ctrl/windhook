@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/warden.gd" id="1_pa5lb"]
+[ext_resource type="Resource" path="res://data/enemies/warden.tres" id="2_6m0mq"]
+[ext_resource type="Material" path="res://assets/materials/stone_dark.tres" id="3_3llog"]
+[ext_resource type="Material" path="res://assets/materials/accent_amber.tres" id="4_847jo"]
+[ext_resource type="Material" path="res://assets/materials/stone_warm.tres" id="5_fnvwd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_y2afr"]
+size = Vector3(1.1, 1.6, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_euq5h"]
+size = Vector3(0.62, 0.5, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lre7s"]
+size = Vector3(1.6, 0.24, 0.7)
+
+[node name="Warden" type="Node3D" unique_id=638514042]
+script = ExtResource("1_pa5lb")
+config = ExtResource("2_6m0mq")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=407836884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+material_override = ExtResource("3_3llog")
+mesh = SubResource("BoxMesh_y2afr")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=195328512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+material_override = ExtResource("4_847jo")
+mesh = SubResource("BoxMesh_euq5h")
+
+[node name="Shoulders" type="MeshInstance3D" parent="." unique_id=700996062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
+material_override = ExtResource("5_fnvwd")
+mesh = SubResource("BoxMesh_lre7s")

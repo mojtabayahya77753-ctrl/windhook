@@ -1,0 +1,216 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="1_p0wlc"]
+[ext_resource type="Shader" path="res://shaders/menu_storm.gdshader" id="2_2epne"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rif6e"]
+shader = ExtResource("2_2epne")
+shader_parameter/base_color = null
+shader_parameter/storm_color = null
+shader_parameter/accent_color = null
+shader_parameter/speed = null
+
+[node name="LevelSelect" type="Control" unique_id=1810135555]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_p0wlc")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1713994227]
+material = SubResource("ShaderMaterial_rif6e")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.035, 0.055, 0.08, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=217818366]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=132675255]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=1375423674]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "اختر المستوى"
+
+[node name="Subtitle" type="Label" parent="Margin/VBox" unique_id=354193562]
+layout_mode = 2
+theme_type_variation = &"SubtitleLabel"
+text = "كل مستوى مصمم لتعلّم جانب من الخطّاف: المدى، التأرجح، ثم الدقة."
+
+[node name="Cards" type="HBoxContainer" parent="Margin/VBox" unique_id=186337593]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Card1" type="PanelContainer" parent="Margin/VBox/Cards" unique_id=1520332382]
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Cards/Card1" unique_id=1742626232]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Index" type="Label" parent="Margin/VBox/Cards/Card1/VBox" unique_id=927410570]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "01"
+
+[node name="Name" type="Label" parent="Margin/VBox/Cards/Card1/VBox" unique_id=1476772180]
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+text = "المستوى 1"
+autowrap_mode = 3
+
+[node name="Tagline" type="Label" parent="Margin/VBox/Cards/Card1/VBox" unique_id=1882481032]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Margin/VBox/Cards/Card1/VBox" unique_id=154761032]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Stats" type="Label" parent="Margin/VBox/Cards/Card1/VBox" unique_id=1319076871]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "لم تُلعب بعد"
+autowrap_mode = 3
+
+[node name="Play" type="Button" parent="Margin/VBox/Cards/Card1/VBox" unique_id=2145659652]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "العب"
+
+[node name="Lock" type="Label" parent="Margin/VBox/Cards/Card1/VBox" unique_id=933605215]
+visible = false
+layout_mode = 2
+theme_type_variation = &"DangerLabel"
+autowrap_mode = 3
+
+[node name="Card2" type="PanelContainer" parent="Margin/VBox/Cards" unique_id=1736850055]
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Cards/Card2" unique_id=1820163450]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Index" type="Label" parent="Margin/VBox/Cards/Card2/VBox" unique_id=601554899]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "02"
+
+[node name="Name" type="Label" parent="Margin/VBox/Cards/Card2/VBox" unique_id=1190105670]
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+text = "المستوى 2"
+autowrap_mode = 3
+
+[node name="Tagline" type="Label" parent="Margin/VBox/Cards/Card2/VBox" unique_id=1075643835]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Margin/VBox/Cards/Card2/VBox" unique_id=975757936]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Stats" type="Label" parent="Margin/VBox/Cards/Card2/VBox" unique_id=1447940473]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "لم تُلعب بعد"
+autowrap_mode = 3
+
+[node name="Play" type="Button" parent="Margin/VBox/Cards/Card2/VBox" unique_id=769027269]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "العب"
+
+[node name="Lock" type="Label" parent="Margin/VBox/Cards/Card2/VBox" unique_id=1017225793]
+visible = false
+layout_mode = 2
+theme_type_variation = &"DangerLabel"
+autowrap_mode = 3
+
+[node name="Card3" type="PanelContainer" parent="Margin/VBox/Cards" unique_id=242807815]
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Cards/Card3" unique_id=754968982]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Index" type="Label" parent="Margin/VBox/Cards/Card3/VBox" unique_id=1371254652]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "03"
+
+[node name="Name" type="Label" parent="Margin/VBox/Cards/Card3/VBox" unique_id=269505789]
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+text = "المستوى 3"
+autowrap_mode = 3
+
+[node name="Tagline" type="Label" parent="Margin/VBox/Cards/Card3/VBox" unique_id=842491986]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Margin/VBox/Cards/Card3/VBox" unique_id=1453773027]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Stats" type="Label" parent="Margin/VBox/Cards/Card3/VBox" unique_id=696007798]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "لم تُلعب بعد"
+autowrap_mode = 3
+
+[node name="Play" type="Button" parent="Margin/VBox/Cards/Card3/VBox" unique_id=230468782]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "العب"
+
+[node name="Lock" type="Label" parent="Margin/VBox/Cards/Card3/VBox" unique_id=293016749]
+visible = false
+layout_mode = 2
+theme_type_variation = &"DangerLabel"
+autowrap_mode = 3
+
+[node name="Summary" type="Label" parent="Margin/VBox" unique_id=322451026]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "المستويات المفتوحة: 1 من 3"
+
+[node name="BackButton" type="Button" parent="Margin/VBox" unique_id=1543582812]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "رجوع"

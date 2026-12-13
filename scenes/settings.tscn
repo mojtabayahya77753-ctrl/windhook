@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1_6wm04"]
+[ext_resource type="Shader" path="res://shaders/menu_storm.gdshader" id="2_f4mfi"]
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="3_es4n0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gis3k"]
+shader = ExtResource("2_f4mfi")
+shader_parameter/base_color = null
+shader_parameter/storm_color = null
+shader_parameter/accent_color = null
+shader_parameter/speed = null
+
+[node name="Settings" type="Control" unique_id=228341576]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_6wm04")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=90696119]
+material = SubResource("ShaderMaterial_gis3k")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.035, 0.055, 0.08, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1140740274]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 48
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1659582787]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=1425806142]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "الإعدادات"
+
+[node name="Subtitle" type="Label" parent="Margin/VBox" unique_id=57138602]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "كل التغييرات تُحفظ فورًا في user://settings.cfg"
+
+[node name="Panel" type="PanelContainer" parent="Margin/VBox" unique_id=1928709636]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"CardPanel"
+
+[node name="Inner" type="VBoxContainer" parent="Margin/VBox/Panel" unique_id=1844239038]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SettingsPanel" type="VBoxContainer" parent="Margin/VBox/Panel/Inner" unique_id=1054534137]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("3_es4n0")
+
+[node name="Grid" type="GridContainer" parent="Margin/VBox/Panel/Inner/SettingsPanel" unique_id=1541012047]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="MasterTitle" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=1528794278]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "الصوت الرئيسي"
+vertical_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=344827650]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = -40.0
+max_value = 6.0
+
+[node name="MasterValue" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=1481302029]
+custom_minimum_size = Vector2(70, 32)
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "0 dB"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MusicTitle" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=2065153505]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "الموسيقى"
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=1754238516]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = -40.0
+max_value = 0.0
+
+[node name="MusicValue" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=1945064129]
+custom_minimum_size = Vector2(70, 32)
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "0 dB"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SfxTitle" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=2005681832]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "المؤثرات"
+vertical_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=1065814827]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = -40.0
+max_value = 0.0
+
+[node name="SfxValue" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=735837552]
+custom_minimum_size = Vector2(70, 32)
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "0 dB"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SensTitle" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=2127196762]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "حساسية الفأرة"
+vertical_alignment = 1
+
+[node name="SensSlider" type="HSlider" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=564143421]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.1
+max_value = 3.0
+step = 0.05
+value = 0.1
+
+[node name="SensValue" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel/Grid" unique_id=466608310]
+custom_minimum_size = Vector2(70, 32)
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "0 dB"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="InvertCheck" type="CheckBox" parent="Margin/VBox/Panel/Inner/SettingsPanel" unique_id=466637065]
+layout_mode = 2
+text = "عكس محور Y"
+
+[node name="FullscreenCheck" type="CheckBox" parent="Margin/VBox/Panel/Inner/SettingsPanel" unique_id=1591544498]
+layout_mode = 2
+text = "ملء الشاشة"
+
+[node name="Hint" type="Label" parent="Margin/VBox/Panel/Inner/SettingsPanel" unique_id=1417348126]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "المؤثرات كلها مُولّدة إجرائيًا داخل اللعبة."
+
+[node name="BackButton" type="Button" parent="Margin/VBox" unique_id=913495076]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"PrimaryButton"
+text = "رجوع"

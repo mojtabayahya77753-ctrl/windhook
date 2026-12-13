@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_pickup.gd" id="1_nc1ct"]
+[ext_resource type="Material" path="res://assets/materials/accent_cyan.tres" id="2_24vly"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dcl3s"]
+radius = 1.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_jgpgv"]
+radius = 0.42
+height = 0.84
+radial_segments = 6
+rings = 3
+
+[node name="ItemPickup" type="Area3D" unique_id=1022835147]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_nc1ct")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1193768114]
+shape = SubResource("SphereShape3D_dcl3s")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1364279355]
+material_override = ExtResource("2_24vly")
+mesh = SubResource("SphereMesh_jgpgv")

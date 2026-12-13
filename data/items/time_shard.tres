@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_config.gd" id="1_m8060"]
+
+[resource]
+script = ExtResource("1_m8060")
+kind = 1
+display_name_ar = "شظية الوقت"
+description_ar = "تضيف 8 ثوانٍ إلى وقت العاصفة، وتختفي نهائيًا."
+accent_color = Color(0.5, 0.98, 0.72, 1)
+icon_text = "✦"
+permanent = true
+pickup_radius = 1.6
+spin_speed = 120.0

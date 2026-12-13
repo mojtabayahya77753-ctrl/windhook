@@ -1,0 +1,434 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/level_root.gd" id="1_icmn4"]
+[ext_resource type="Resource" path="res://levels/configs/level_02.tres" id="2_62sbm"]
+[ext_resource type="Environment" path="res://assets/env/storm_env.tres" id="3_gcsue"]
+[ext_resource type="Material" path="res://assets/materials/stone_platform.tres" id="4_cypj3"]
+[ext_resource type="Material" path="res://assets/materials/accent_cyan.tres" id="5_ksitj"]
+[ext_resource type="Material" path="res://assets/materials/stone_dark.tres" id="6_go1sc"]
+[ext_resource type="PackedScene" path="res://scenes/grapple_anchor.tscn" id="7_hmhyh"]
+[ext_resource type="Script" path="res://scripts/grapple/grapple_anchor.gd" id="8_jhp1k"]
+[ext_resource type="Script" path="res://scripts/level/core_spawn.gd" id="9_oaki6"]
+[ext_resource type="Script" path="res://scripts/level/item_spawn.gd" id="10_trlnf"]
+[ext_resource type="Resource" path="res://data/items/time_shard.tres" id="11_wbcm7"]
+[ext_resource type="Resource" path="res://data/items/wind_cell.tres" id="12_rx8ll"]
+[ext_resource type="Resource" path="res://data/items/shield_cell.tres" id="13_i2hfq"]
+[ext_resource type="Script" path="res://scripts/level/enemy_spawn.gd" id="14_e5r1g"]
+[ext_resource type="Resource" path="res://data/enemies/wisp.tres" id="15_51bph"]
+[ext_resource type="Resource" path="res://data/enemies/sentry.tres" id="16_jnccu"]
+[ext_resource type="Script" path="res://scripts/level/checkpoint.gd" id="17_078i3"]
+[ext_resource type="Script" path="res://scripts/level/goal_gate.gd" id="18_8eppb"]
+[ext_resource type="Material" path="res://assets/materials/stone_warm.tres" id="19_4x4uk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qobob"]
+size = Vector3(16, 2.4, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5n45u"]
+size = Vector3(16, 2.4, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f1l0e"]
+size = Vector3(16.25, 0.18, 14.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vthfq"]
+top_radius = 5.88
+bottom_radius = 0.35
+height = 12.0
+radial_segments = 7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1p3se"]
+size = Vector3(10, 2.4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_opxnq"]
+size = Vector3(10, 2.4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kdw0q"]
+size = Vector3(10.25, 0.18, 10.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2huw0"]
+top_radius = 4.2
+bottom_radius = 0.35
+height = 12.0
+radial_segments = 7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ntmpm"]
+size = Vector3(10, 2.4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_looio"]
+size = Vector3(10, 2.4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n8b4s"]
+size = Vector3(10.25, 0.18, 10.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5iq0o"]
+top_radius = 4.2
+bottom_radius = 0.35
+height = 12.0
+radial_segments = 7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aev32"]
+size = Vector3(10, 2.4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nvxx5"]
+size = Vector3(10, 2.4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cnl6i"]
+size = Vector3(10.25, 0.18, 10.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3uk1w"]
+top_radius = 4.2
+bottom_radius = 0.35
+height = 12.0
+radial_segments = 7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o03lv"]
+size = Vector3(12, 2.4, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d0asq"]
+size = Vector3(12, 2.4, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rcvan"]
+size = Vector3(12.25, 0.18, 12.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4cxxk"]
+top_radius = 5.04
+bottom_radius = 0.35
+height = 12.0
+radial_segments = 7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cgvrk"]
+size = Vector3(16, 2.4, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3dfui"]
+size = Vector3(16, 2.4, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c16ne"]
+size = Vector3(16.25, 0.18, 16.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tpsyo"]
+top_radius = 6.72
+bottom_radius = 0.35
+height = 12.0
+radial_segments = 7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ukxej"]
+radius = 2.6
+
+[sub_resource type="TorusMesh" id="TorusMesh_kc2bu"]
+inner_radius = 1.5
+outer_radius = 2.15
+rings = 28
+ring_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_mjfe0"]
+size = Vector3(0.45, 4.2, 0.45)
+
+[node name="Level02" type="Node3D" unique_id=1835828738]
+script = ExtResource("1_icmn4")
+config = ExtResource("2_62sbm")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1404229529]
+environment = ExtResource("3_gcsue")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=441219007]
+transform = Transform3D(0.8290376, -0.44065, 0.34427354, 0, 0.6156615, 0.7880107, -0.5591929, -0.6532905, 0.51040655, 0, 0, 0)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.15
+light_angular_distance = 0.6
+shadow_enabled = true
+directional_shadow_max_distance = 160.0
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1884306251]
+
+[node name="Platform_01" type="StaticBody3D" parent="Geometry" unique_id=807806785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Platform_01" unique_id=119952577]
+shape = SubResource("BoxShape3D_qobob")
+
+[node name="Rock" type="MeshInstance3D" parent="Geometry/Platform_01" unique_id=1265178613]
+material_override = ExtResource("4_cypj3")
+mesh = SubResource("BoxMesh_5n45u")
+
+[node name="Trim" type="MeshInstance3D" parent="Geometry/Platform_01" unique_id=1969497677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = ExtResource("5_ksitj")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_f1l0e")
+
+[node name="Root" type="MeshInstance3D" parent="Geometry/Platform_01" unique_id=2103438495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.2, 0)
+material_override = ExtResource("6_go1sc")
+mesh = SubResource("CylinderMesh_vthfq")
+
+[node name="Platform_02" type="StaticBody3D" parent="Geometry" unique_id=2055162700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.8, 24)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Platform_02" unique_id=2081567283]
+shape = SubResource("BoxShape3D_1p3se")
+
+[node name="Rock" type="MeshInstance3D" parent="Geometry/Platform_02" unique_id=1154540485]
+material_override = ExtResource("4_cypj3")
+mesh = SubResource("BoxMesh_opxnq")
+
+[node name="Trim" type="MeshInstance3D" parent="Geometry/Platform_02" unique_id=35434053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = ExtResource("5_ksitj")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_kdw0q")
+
+[node name="Root" type="MeshInstance3D" parent="Geometry/Platform_02" unique_id=319668820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.2, 0)
+material_override = ExtResource("6_go1sc")
+mesh = SubResource("CylinderMesh_2huw0")
+
+[node name="Platform_03" type="StaticBody3D" parent="Geometry" unique_id=341813398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 48)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Platform_03" unique_id=853413949]
+shape = SubResource("BoxShape3D_ntmpm")
+
+[node name="Rock" type="MeshInstance3D" parent="Geometry/Platform_03" unique_id=1370167220]
+material_override = ExtResource("4_cypj3")
+mesh = SubResource("BoxMesh_looio")
+
+[node name="Trim" type="MeshInstance3D" parent="Geometry/Platform_03" unique_id=7901158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = ExtResource("5_ksitj")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_n8b4s")
+
+[node name="Root" type="MeshInstance3D" parent="Geometry/Platform_03" unique_id=1981748647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.2, 0)
+material_override = ExtResource("6_go1sc")
+mesh = SubResource("CylinderMesh_5iq0o")
+
+[node name="Platform_04" type="StaticBody3D" parent="Geometry" unique_id=100354035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 6.8, 70)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Platform_04" unique_id=1180244850]
+shape = SubResource("BoxShape3D_aev32")
+
+[node name="Rock" type="MeshInstance3D" parent="Geometry/Platform_04" unique_id=694919319]
+material_override = ExtResource("4_cypj3")
+mesh = SubResource("BoxMesh_nvxx5")
+
+[node name="Trim" type="MeshInstance3D" parent="Geometry/Platform_04" unique_id=459730030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = ExtResource("5_ksitj")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_cnl6i")
+
+[node name="Root" type="MeshInstance3D" parent="Geometry/Platform_04" unique_id=1673661586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.2, 0)
+material_override = ExtResource("6_go1sc")
+mesh = SubResource("CylinderMesh_3uk1w")
+
+[node name="Platform_05" type="StaticBody3D" parent="Geometry" unique_id=607552750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.8, 94)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Platform_05" unique_id=1017329119]
+shape = SubResource("BoxShape3D_o03lv")
+
+[node name="Rock" type="MeshInstance3D" parent="Geometry/Platform_05" unique_id=1425860832]
+material_override = ExtResource("4_cypj3")
+mesh = SubResource("BoxMesh_d0asq")
+
+[node name="Trim" type="MeshInstance3D" parent="Geometry/Platform_05" unique_id=770843540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = ExtResource("5_ksitj")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_rcvan")
+
+[node name="Root" type="MeshInstance3D" parent="Geometry/Platform_05" unique_id=1988852345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.2, 0)
+material_override = ExtResource("6_go1sc")
+mesh = SubResource("CylinderMesh_4cxxk")
+
+[node name="Platform_06" type="StaticBody3D" parent="Geometry" unique_id=294308791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 12.8, 118)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Platform_06" unique_id=176199251]
+shape = SubResource("BoxShape3D_cgvrk")
+
+[node name="Rock" type="MeshInstance3D" parent="Geometry/Platform_06" unique_id=1289734089]
+material_override = ExtResource("4_cypj3")
+mesh = SubResource("BoxMesh_3dfui")
+
+[node name="Trim" type="MeshInstance3D" parent="Geometry/Platform_06" unique_id=910262549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = ExtResource("5_ksitj")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_c16ne")
+
+[node name="Root" type="MeshInstance3D" parent="Geometry/Platform_06" unique_id=1404244210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.2, 0)
+material_override = ExtResource("6_go1sc")
+mesh = SubResource("CylinderMesh_tpsyo")
+
+[node name="GrappleAnchors" type="Node3D" parent="." unique_id=960971376]
+
+[node name="Anchor_01" type="Area3D" parent="GrappleAnchors" unique_id=1752780865 instance=ExtResource("7_hmhyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 16)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_jhp1k")
+
+[node name="Anchor_02" type="Area3D" parent="GrappleAnchors" unique_id=505290016 instance=ExtResource("7_hmhyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 12, 38)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_jhp1k")
+
+[node name="Anchor_03" type="Area3D" parent="GrappleAnchors" unique_id=1236022057 instance=ExtResource("7_hmhyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 14, 62)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_jhp1k")
+
+[node name="Anchor_04" type="Area3D" parent="GrappleAnchors" unique_id=1708508253 instance=ExtResource("7_hmhyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 16, 88)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_jhp1k")
+
+[node name="Anchor_05" type="Area3D" parent="GrappleAnchors" unique_id=1275958530 instance=ExtResource("7_hmhyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 18, 110)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_jhp1k")
+
+[node name="Cores" type="Node3D" parent="." unique_id=1722446115]
+
+[node name="Core_01" type="Marker3D" parent="Cores" unique_id=1082820996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, 24)
+script = ExtResource("9_oaki6")
+pickup_radius = 1.7
+float_height = 1.4
+
+[node name="Core_02" type="Marker3D" parent="Cores" unique_id=165044868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 8, 70)
+script = ExtResource("9_oaki6")
+id = &"core_2"
+pickup_radius = 1.7
+float_height = 1.4
+
+[node name="Core_03" type="Marker3D" parent="Cores" unique_id=736698262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 14, 118)
+script = ExtResource("9_oaki6")
+id = &"core_3"
+pickup_radius = 1.7
+float_height = 1.4
+
+[node name="ItemSpawns" type="Node3D" parent="." unique_id=1927519825]
+
+[node name="Item_01" type="Marker3D" parent="ItemSpawns" unique_id=393205668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5, 46)
+script = ExtResource("10_trlnf")
+config = ExtResource("11_wbcm7")
+float_height = 1.1
+
+[node name="Item_02" type="Marker3D" parent="ItemSpawns" unique_id=942836695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5, 50)
+script = ExtResource("10_trlnf")
+id = &"item_2"
+config = ExtResource("12_rx8ll")
+float_height = 1.1
+
+[node name="Item_03" type="Marker3D" parent="ItemSpawns" unique_id=1704226962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 14, 114)
+script = ExtResource("10_trlnf")
+id = &"item_3"
+config = ExtResource("13_i2hfq")
+float_height = 1.1
+
+[node name="EnemySpawns" type="Node3D" parent="." unique_id=122905845]
+
+[node name="Enemy_01" type="Marker3D" parent="EnemySpawns" unique_id=187967955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, 24)
+script = ExtResource("14_e5r1g")
+config = ExtResource("15_51bph")
+spawn_height = 0.0
+
+[node name="Enemy_02" type="Marker3D" parent="EnemySpawns" unique_id=1889511819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 48)
+script = ExtResource("14_e5r1g")
+id = &"enemy_2"
+config = ExtResource("15_51bph")
+spawn_height = 0.0
+
+[node name="Enemy_03" type="Marker3D" parent="EnemySpawns" unique_id=766019765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 8, 70)
+script = ExtResource("14_e5r1g")
+id = &"enemy_3"
+config = ExtResource("15_51bph")
+spawn_height = 0.0
+
+[node name="Enemy_04" type="Marker3D" parent="EnemySpawns" unique_id=622344256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 98)
+script = ExtResource("14_e5r1g")
+id = &"enemy_4"
+config = ExtResource("16_jnccu")
+spawn_height = 0.0
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=971717056]
+
+[node name="Checkpoint_01" type="Marker3D" parent="Checkpoints" unique_id=616529249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("17_078i3")
+radius = 3.0
+
+[node name="Checkpoint_02" type="Marker3D" parent="Checkpoints" unique_id=64044838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 48)
+script = ExtResource("17_078i3")
+order = 2
+radius = 3.0
+
+[node name="Checkpoint_03" type="Marker3D" parent="Checkpoints" unique_id=1503421198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 8.2, 70)
+script = ExtResource("17_078i3")
+order = 3
+radius = 3.0
+
+[node name="Checkpoint_04" type="Marker3D" parent="Checkpoints" unique_id=456017091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 14.2, 112)
+script = ExtResource("17_078i3")
+order = 4
+radius = 3.0
+
+[node name="Goal" type="Area3D" parent="." unique_id=473250085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 15.8, 122)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("18_8eppb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Goal" unique_id=1012615199]
+shape = SubResource("SphereShape3D_ukxej")
+
+[node name="Ring" type="MeshInstance3D" parent="Goal" unique_id=853949819]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_kc2bu")
+
+[node name="PillarL" type="MeshInstance3D" parent="Goal" unique_id=917656765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -1, 0)
+material_override = ExtResource("19_4x4uk")
+mesh = SubResource("BoxMesh_mjfe0")
+
+[node name="PillarR" type="MeshInstance3D" parent="Goal" unique_id=1915867896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -1, 0)
+material_override = ExtResource("19_4x4uk")
+mesh = SubResource("BoxMesh_mjfe0")
+
+[node name="Spawn" type="Marker3D" parent="." unique_id=1890722789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

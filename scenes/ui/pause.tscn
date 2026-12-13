@@ -1,0 +1,211 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause.gd" id="1_k23cl"]
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="2_qgos8"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=870245904]
+process_mode = 3
+layer = 20
+script = ExtResource("1_k23cl")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1414418332]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.035, 0.05, 0.78)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1971126515]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -530.0
+offset_top = -240.0
+offset_right = -30.0
+offset_bottom = 240.0
+theme_type_variation = &"GlassPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1289955068]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBox" unique_id=994623134]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "إيقاف مؤقت"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Panel/VBox" unique_id=1222115450]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "اضغط Esc للمتابعة"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Panel/VBox" unique_id=193158371]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "متابعة"
+
+[node name="RestartButton" type="Button" parent="Panel/VBox" unique_id=178401885]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "إعادة المستوى"
+
+[node name="SettingsButton" type="Button" parent="Panel/VBox" unique_id=101588924]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "الإعدادات"
+
+[node name="MenuButton" type="Button" parent="Panel/VBox" unique_id=1790890690]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DangerButton"
+text = "القائمة الرئيسية"
+
+[node name="SettingsBg" type="ColorRect" parent="." unique_id=1930940298]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 30.0
+offset_top = -250.0
+offset_right = 610.0
+offset_bottom = 250.0
+color = Color(0.04, 0.07, 0.1, 0.96)
+
+[node name="SettingsPanel" type="VBoxContainer" parent="." unique_id=54779035]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -230.0
+offset_right = 590.0
+offset_bottom = 230.0
+theme_override_constants/separation = 8
+script = ExtResource("2_qgos8")
+
+[node name="Grid" type="GridContainer" parent="SettingsPanel" unique_id=803864220]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="MasterTitle" type="Label" parent="SettingsPanel/Grid" unique_id=178923900]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "الصوت الرئيسي"
+vertical_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="SettingsPanel/Grid" unique_id=268293782]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = -40.0
+max_value = 6.0
+
+[node name="MasterValue" type="Label" parent="SettingsPanel/Grid" unique_id=1234468371]
+custom_minimum_size = Vector2(70, 32)
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "0 dB"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MusicTitle" type="Label" parent="SettingsPanel/Grid" unique_id=1209711502]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "الموسيقى"
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/Grid" unique_id=512219977]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = -40.0
+max_value = 0.0
+
+[node name="MusicValue" type="Label" parent="SettingsPanel/Grid" unique_id=1455228033]
+custom_minimum_size = Vector2(70, 32)
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "0 dB"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SfxTitle" type="Label" parent="SettingsPanel/Grid" unique_id=1293395156]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "المؤثرات"
+vertical_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="SettingsPanel/Grid" unique_id=1334435144]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = -40.0
+max_value = 0.0
+
+[node name="SfxValue" type="Label" parent="SettingsPanel/Grid" unique_id=1602255843]
+custom_minimum_size = Vector2(70, 32)
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "0 dB"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SensTitle" type="Label" parent="SettingsPanel/Grid" unique_id=951534334]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "حساسية الفأرة"
+vertical_alignment = 1
+
+[node name="SensSlider" type="HSlider" parent="SettingsPanel/Grid" unique_id=2120731404]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.1
+max_value = 3.0
+step = 0.05
+value = 0.1
+
+[node name="SensValue" type="Label" parent="SettingsPanel/Grid" unique_id=490140206]
+custom_minimum_size = Vector2(70, 32)
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "0 dB"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="InvertCheck" type="CheckBox" parent="SettingsPanel" unique_id=840648464]
+layout_mode = 2
+text = "عكس محور Y"
+
+[node name="FullscreenCheck" type="CheckBox" parent="SettingsPanel" unique_id=1708576469]
+layout_mode = 2
+text = "ملء الشاشة"
+
+[node name="Hint" type="Label" parent="SettingsPanel" unique_id=1614007792]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "المؤثرات كلها مُولّدة إجرائيًا داخل اللعبة."

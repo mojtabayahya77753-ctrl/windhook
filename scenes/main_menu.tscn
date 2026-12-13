@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="Shader" path="res://shaders/menu_storm.gdshader" id="2_bqqt6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wu84c"]
+shader = ExtResource("2_bqqt6")
+shader_parameter/base_color = null
+shader_parameter/storm_color = null
+shader_parameter/accent_color = null
+shader_parameter/speed = null
+
+[node name="MainMenu" type="Control" unique_id=434133916]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_ekxnf")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=335823855]
+material = SubResource("ShaderMaterial_wu84c")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.03, 0.05, 0.075, 1)
+
+[node name="Vignette" type="ColorRect" parent="." unique_id=820995423]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.05, 0.08, 0)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=2985203]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 96
+theme_override_constants/margin_bottom = 56
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=859842877]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=2124204189]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 76
+text = "خطّاف الريح"
+
+[node name="Subtitle" type="Label" parent="Margin/VBox" unique_id=1622966158]
+layout_mode = 2
+theme_type_variation = &"SubtitleLabel"
+theme_override_font_sizes/font_size = 24
+text = "تأرجح بين أبراج العاصفة، اجمع النوى، ولا تسقط."
+
+[node name="Line" type="HSeparator" parent="Margin/VBox" unique_id=1155612693]
+custom_minimum_size = Vector2(420, 2)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Spacer" type="Control" parent="Margin/VBox" unique_id=2135658814]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Margin/VBox" unique_id=692187455]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"PrimaryButton"
+text = "متابعة"
+
+[node name="NewGameButton" type="Button" parent="Margin/VBox" unique_id=941554053]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "لعبة جديدة"
+
+[node name="LevelsButton" type="Button" parent="Margin/VBox" unique_id=359499874]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "المستويات"
+
+[node name="SettingsButton" type="Button" parent="Margin/VBox" unique_id=1268106926]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "الإعدادات"
+
+[node name="QuitButton" type="Button" parent="Margin/VBox" unique_id=826315539]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"DangerButton"
+text = "خروج"
+
+[node name="BestLabel" type="Label" parent="Margin/VBox" unique_id=337253659]
+custom_minimum_size = Vector2(560, 30)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "لا يوجد زمن مسجّل بعد — الميداليات في انتظارك."
+
+[node name="HintLabel" type="Label" parent="Margin/VBox" unique_id=796750372]
+custom_minimum_size = Vector2(720, 40)
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "WASD للحركة • Space للقفز • Shift للاندفاع • زر الفأرة الأيمن للخطّاف • عجلة الفأرة للف/إرخاء • Esc للإيقاف"
+autowrap_mode = 3

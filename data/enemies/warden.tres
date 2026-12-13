@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_config.gd" id="1_b1i6m"]
+
+[resource]
+script = ExtResource("1_b1i6m")
+kind = 2
+display_name_ar = "الحارس"
+accent_color = Color(1, 0.55, 0.2, 1)
+move_mode = 2
+move_speed = 2.4
+sight_range = 12.0
+telegraph_time = 0.6
+attack_cooldown = 3.0
+damage = 0

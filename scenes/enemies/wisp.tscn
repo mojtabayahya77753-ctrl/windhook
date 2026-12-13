@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/wisp.gd" id="1_m1ot5"]
+[ext_resource type="Resource" path="res://data/enemies/wisp.tres" id="2_ciays"]
+[ext_resource type="Material" path="res://assets/materials/accent_cyan.tres" id="3_mmrw3"]
+[ext_resource type="Material" path="res://assets/materials/danger_red.tres" id="4_7hpk8"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_e8knu"]
+radial_segments = 8
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_yolb8"]
+radius = 0.22
+height = 0.5
+radial_segments = 6
+rings = 3
+
+[node name="Wisp" type="Node3D" unique_id=571538940]
+script = ExtResource("1_m1ot5")
+config = ExtResource("2_ciays")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1207917662]
+material_override = ExtResource("3_mmrw3")
+mesh = SubResource("SphereMesh_e8knu")
+
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=1180693926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+material_override = ExtResource("4_7hpk8")
+mesh = SubResource("SphereMesh_yolb8")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_config.gd" id="1_8gdwp"]
+
+[resource]
+script = ExtResource("1_8gdwp")
+move_mode = 1
+move_speed = 0.0
+rotate_speed_deg = 26.0

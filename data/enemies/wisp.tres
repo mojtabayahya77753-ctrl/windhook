@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_config.gd" id="1_0oe32"]
+
+[resource]
+script = ExtResource("1_0oe32")
+kind = 1
+display_name_ar = "الشبح"
+accent_color = Color(0.78, 0.5, 1, 1)
+move_speed = 9.0
+sight_range = 9.0
+telegraph_time = 0.28
+attack_cooldown = 8.0
