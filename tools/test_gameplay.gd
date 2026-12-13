@@ -343,12 +343,141 @@ func _test_level() -> void:
 	var hud := level.get_node_or_null("HUD")
 	_check(hud != null, "HUD مبني داخل المستوى")
 
-	# نفاد الوقت يفشل المستوى ويكتب النتيجة
-	level.set("time_left", 0.01)
-	await get_tree().physics_frame
-	await get_tree().process_frame
-	_check(level.get("is_finished") == true, "نفاد الوقت ينهي المستوى")
-	_check(level.get("is_running") == false, "المستوى يتوقف بعد الفشل")
+	# مسار كامل داخل مستوى 1: نوى ← فتح البوابة ← نقطة تفتيش ← نتيجة.
+	await _traverse_level(level, player, gate, "L1")
 
 	level.queue_free()
 	await get_tree().process_frame
+	await get_tree().process_frame
+
+	# نفس المسار الكامل في المستويين 2 و3: لا يكفي أن يُحمَّلا، يجب أن يُلعَبا حتى البوابة.
+	for path in ["res://levels/level_02.tscn", "res://levels/level_03.tscn"]:
+		var other_packed := load(path) as PackedScene
+		_check(other_packed != null, "%s يُحمَّل" % path.get_file())
+		if other_packed == null:
+			continue
+		var other := other_packed.instantiate()
+		add_child(other)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var label := "L%d" % int(other.get("config").index)
+		_check(other.get("player") != null, "%s: اللاعب يُنشأ" % label)
+		await _traverse_level(other, other.get("player") as Player, other.get_node_or_null("Goal"), label)
+		other.queue_free()
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+	# نفاد الوقت يفشل المستوى ويكتب النتيجة (على نسخة جديدة كي لا يتعارض مع المسار الناجح)
+	var timeout_level := packed.instantiate()
+	add_child(timeout_level)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	timeout_level.set("time_left", 0.01)
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	_check(timeout_level.get("is_finished") == true, "نفاد الوقت ينهي المستوى")
+	_check(timeout_level.get("is_running") == false, "المستوى يتوقف بعد الفشل")
+
+	timeout_level.queue_free()
+	await get_tree().process_frame
+
+
+## يمشي داخل المستوى كما يفعل لاعب حقيقي: يجمع النوى الثلاث، يمرّ بنقطة تفتيش، يعبر البوابة.
+## الأعداء تُجمَّد معالجتهم لأن هذا اختبار منطق التقدّم لا اختبار قتال (القتال مغطى في فحوص أخرى).
+func _traverse_level(level: Node, player: Player, gate: Node, label: String) -> void:
+	if player == null or gate == null:
+		_check(false, "%s: لاعب أو بوابة مفقودة" % label)
+		return
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(enemy):
+			(enemy as Node).process_mode = Node.PROCESS_MODE_DISABLED
+
+	var snapshot := {
+		"times": SaveManager.best_times.duplicate(true),
+		"medals": SaveManager.best_medals.duplicate(true),
+		"unlocked": SaveManager.unlocked,
+		"current": SaveManager.current_level,
+	}
+	var result_box: Array[Dictionary] = []
+	level.connect("level_finished", func(data: Dictionary) -> void: result_box.append(data))
+
+	var cores: Array[StormCore] = []
+	for child in level.get_node("Cores").get_children():
+		if child is StormCore:
+			cores.append(child as StormCore)
+	_check(cores.size() == 3, "%s: ٣ نوى جاهزة للمسار الكامل" % label)
+
+	for i in cores.size():
+		var core := cores[i]
+		if not is_instance_valid(core):
+			_check(false, "%s: النواة %d اختفت قبل جمعها" % [label, i + 1])
+			continue
+		player.velocity = Vector3.ZERO
+		player.global_position = core.global_position
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		_check(int(level.get("cores_collected")) == i + 1, "%s: التقاط النواة %d يزيد العدّاد" % [label, i + 1])
+		if i < cores.size() - 1:
+			_check(not bool(gate.get("is_open")), "%s: البوابة تبقى مقفلة قبل النواة الأخيرة" % label)
+	_check(bool(gate.get("is_open")), "%s: جمع 3 نوى يفتح البوابة" % label)
+
+	# نقاط التفتيش: في بعض المستويات تقع نواة فوق نقطة تفتيش، فتُفعَّل أثناء عبور النوى.
+	# نختبر القاعدة الحقيقية: أعلى ترتيب غير نشط يُفعَّل عند لمسه، والرجوع لا يُرجع الترتيب.
+	var checkpoints := level.get_node_or_null("Checkpoints")
+	var orders: Array[int] = []
+	var by_order: Dictionary = {}
+	if checkpoints != null:
+		for child in checkpoints.get_children():
+			if child is Checkpoint:
+				var cp_order := int((child as Checkpoint).order)
+				orders.append(cp_order)
+				by_order[cp_order] = child
+	orders.sort()
+	_check(orders.size() >= 2, "%s: نقطتا تفتيش على الأقل (%d)" % [label, orders.size()])
+	if orders.size() >= 2:
+		var base_order := int(level.get("_active_order"))
+		var next_order := -1
+		for cp_order in orders:
+			if cp_order > base_order:
+				next_order = cp_order
+				break
+		if next_order == -1:
+			_check(base_order == orders[orders.size() - 1], "%s: كل النقاط فُعّلت أثناء العبور" % label)
+		else:
+			var target := by_order[next_order] as Node3D
+			player.velocity = Vector3.ZERO
+			player.global_position = target.global_position + Vector3.UP * 0.6
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			_check(int(level.get("_active_order")) == next_order, "%s: نقطة التفتيش %d تصبح النشطة" % [label, next_order])
+			var respawn: Transform3D = level.get("_active_checkpoint")
+			_check(respawn.origin.distance_to(target.global_position) < 0.2, "%s: نقطة التفتيش %d تصبح نقطة العودة" % [label, next_order])
+
+			# لمس نقطة أقدم لا يتراجع بالترتيب المحفوظ
+			player.global_position = (by_order[1] as Node3D).global_position + Vector3.UP * 0.6
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			_check(int(level.get("_active_order")) == next_order, "%s: نقطة تفتيش أقدم لا تُرجع الترتيب" % label)
+
+	player.velocity = Vector3.ZERO
+	player.global_position = (gate as Node3D).global_position
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	_check(bool(level.get("is_finished")), "%s: عبور البوابة ينهي المستوى" % label)
+	_check(not result_box.is_empty(), "%s: إشارة level_finished تُطلق" % label)
+	if not result_box.is_empty():
+		var result := result_box[0]
+		_check(bool(result.get("success")), "%s: النتيجة success=true" % label)
+		_check(float(result.get("elapsed")) >= 0.0, "%s: النتيجة تحمل زمنًا صالحًا" % label)
+		_check(String(result.get("medal_name")) != "", "%s: النتيجة تحمل اسم ميدالية" % label)
+		_check(int(result.get("level_index")) == int(level.get("config").index), "%s: النتيجة تخص المستوى الصحيح" % label)
+		_check(level.get("_result_layer") != null, "%s: شاشة النتيجة تُبنى بعد العبور" % label)
+	_check(SaveManager.best_time(int(level.get("config").index)) >= 0.0, "%s: أفضل زمن محفوظ" % label)
+
+	# نعيد الحفظ كما كان كي لا يلوّث الاختبار تقدّم اللاعب الحقيقي
+	SaveManager.best_times = snapshot["times"]
+	SaveManager.best_medals = snapshot["medals"]
+	SaveManager.unlocked = int(snapshot["unlocked"])
+	SaveManager.current_level = int(snapshot["current"])
+	SaveManager.save_progress()
